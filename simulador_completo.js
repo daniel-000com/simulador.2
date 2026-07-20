@@ -37,3 +37,37 @@ function guardarTasa(){
 
 }
 
+function guardarCliente(){
+  let recupCedula = recuperaraTexto("txtCedula");
+   let recupNombre = recuperaraTexto("txtNombre");
+   let recupApellido = recuperaraTexto("txtApellido");
+   let recupIngresos = recuperarInt("txtIngresos");
+   let recupEgresos = recuperarInt("txtEgresos");
+   let cliente = {};
+   cliente.cedula = recupCedula;
+   cliente.nombre = recupNombre;
+   cliente.apellido = recupApellido;
+   cliente.ingresos = recupIngresos
+   cliente.egresos = recupEgresos
+   clientes.push(cliente) 
+   pintarCliente();
+}
+
+function pintarCliente(){
+  let actualizarTabla = document.getElementById("tablaClientes");
+  let nvCliente;
+  let pantalla = "";
+  for( let i = 0; i<clientes.length; i++ ){
+    nvCliente = clientes[i]
+    pantalla += "<tr>"
+    pantalla += "<td>"+nvCliente.cedula+"</td>"
+    pantalla += "<td>"+nvCliente.nombre+"</td>"
+    pantalla += "<td>"+nvCliente.apellido+"</td>"
+    pantalla += "<td>"+nvCliente.ingresos+"</td>"
+    pantalla += "<td>"+nvCliente.egresos+"</td>"
+    pantalla += "<td><button>Actualizar</button></td>"
+    pantalla += "</tr>"
+ }
+ actualizarTabla.innerHTML = pantalla;
+  
+}

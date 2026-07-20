@@ -32,15 +32,15 @@
 <section id="clientes" >
   <h2>Registro de Clientes</h2>
 
-  <input  type="text" >
-  <input type="text" >
-  <input type="text" >
-  <input type="number" >
-  <input type="number" >
+  <input type="text" placeholder="cedula" id="txtCedula" >
+  <input type="text" placeholder="nombre" id="txtNombre">
+  <input type="text" placeholder="apellido" id="txtApellido">
+  <input type="number" placeholder="ingresos" id="txtIngresos">
+  <input type="number" placeholder="egresos" id="txtEgresos">
 
   <br>
 
-  <button >Guardar cliente</button>
+  <button onclick="guardarCliente()" >Guardar cliente</button>
   <button >Limpiar</button>
 
   <table>
