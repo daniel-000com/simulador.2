@@ -24,3 +24,16 @@ function mostrarSeccion(idcom){
   document.getElementById(idcom).classList.add("activa");
   
 }
+
+function guardarTasa(){
+  let cmpTasa = recuperarInt("tasaInteres");
+  if(cmpTasa < 10 || cmpTasa >20){
+    document.getElementById("mensajeTasa").textContent =
+    "❌ la tasa debe estar entre 10 y 20";
+  }
+  else{
+    document.getElementById("mensajeTasa").textContent ="✅ ";
+  }
+
+}
+
