@@ -38,12 +38,13 @@ function guardarTasa(){
 }
 
 function guardarCliente(){
+  
   let recupCedula = recuperaraTexto("txtCedula");
+  let nuevoCliente = buscarCliente(recupCedula);
    let recupNombre = recuperaraTexto("txtNombre");
    let recupApellido = recuperaraTexto("txtApellido");
    let recupIngresos = recuperarInt("txtIngresos");
    let recupEgresos = recuperarInt("txtEgresos");
-   let nuevoCliente = buscarCliente(cedula);
    let cliente = {};
    if(nuevoCliente == null){
      cliente.cedula = recupCedula;
@@ -54,10 +55,10 @@ function guardarCliente(){
    clientes.push(cliente) 
    pintarCliente();
    }else{
-    nuevoCliente.nombre = nombre;
-    nuevoCliente.apellido = apellido;
-    nuevoCliente.ingresos = ingresos;
-    nuevoCliente.egresos = egresos;
+    nuevoCliente.nombre = recupnombre;
+    nuevoCliente.apellido = recupApellido;
+    nuevoCliente.ingresos = recupIngresos;
+    nuevoCliente.egresos = recupEgresos;
     pintarCliente();
    }
   
@@ -84,10 +85,10 @@ function pintarCliente(){
 
 function buscarCliente(cedula){
     let elementoCliente;
-    for(i=0; i<clientes.length; i++){
+    for( let i=0; i<clientes.length; i++){
         elementoCliente = clientes[i];
     if(elementoCliente.cedula == cedula){
-       return elementoCliente[i]+"cliente si existe" ;
+       return elementoCliente[i];
     }
     }
     
@@ -96,11 +97,11 @@ return null
 }
 
 function seleccionarCliente(cedula){
-  let clienteSelecionado= buscarCliente(cedula);
+  clienteSeleccionado= buscarCliente(cedula);
   if(clienteSeleccionado != null){
     mostrarTextoEnCaja("txtCedula",clienteSeleccionado.cedula);
     mostrarTextoEnCaja("txtNombre",clienteSeleccionado.nombre);
-    mostrarTextoEnCaja("txtApellido".clienteSeleccionado.apellido);
+    mostrarTextoEnCaja("txtApellido",clienteSeleccionado.apellido);
     mostrarTextoEnCaja("txtIngresos",clienteSeleccionado.ingresos);
     mostrarTextoEnCaja("txtEgresos",clienteSeleccionado.egresos);
   }
@@ -111,6 +112,6 @@ function limpiar(){
     mostrarTextoEnCaja("txtCedula","");
     mostrarTextoEnCaja("txtNombre","");
     mostrarTextoEnCaja("txtApellido","");
-    mostrarTextoEnCaja("txtIngreso","");
+    mostrarTextoEnCaja("txtIngresos","");
     mostrarTextoEnCaja("txtEgresos","");
 }
