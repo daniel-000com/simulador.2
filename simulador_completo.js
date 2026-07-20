@@ -43,14 +43,24 @@ function guardarCliente(){
    let recupApellido = recuperaraTexto("txtApellido");
    let recupIngresos = recuperarInt("txtIngresos");
    let recupEgresos = recuperarInt("txtEgresos");
+   let nuevoCliente = buscarCliente(cedula);
    let cliente = {};
-   cliente.cedula = recupCedula;
+   if(nuevoCliente == null){
+     cliente.cedula = recupCedula;
    cliente.nombre = recupNombre;
    cliente.apellido = recupApellido;
-   cliente.ingresos = recupIngresos
-   cliente.egresos = recupEgresos
+   cliente.ingresos = recupIngresos;
+   cliente.egresos = recupEgresos;
    clientes.push(cliente) 
    pintarCliente();
+   }else{
+    nuevoCliente.nombre = nombre;
+    nuevoCliente.apellido = apellido;
+    nuevoCliente.ingresos = ingresos;
+    nuevoCliente.egresos = egresos;
+    pintarCliente();
+   }
+  
 }
 
 function pintarCliente(){
@@ -65,9 +75,42 @@ function pintarCliente(){
     pantalla += "<td>"+nvCliente.apellido+"</td>"
     pantalla += "<td>"+nvCliente.ingresos+"</td>"
     pantalla += "<td>"+nvCliente.egresos+"</td>"
-    pantalla += "<td><button>Actualizar</button></td>"
+    pantalla += "<td><button onclick='seleccionarCliente("+nvCliente.cedula+")'>Actualizar</button></td>"
     pantalla += "</tr>"
  }
  actualizarTabla.innerHTML = pantalla;
   
+}
+
+function buscarCliente(cedula){
+    let elementoCliente;
+    for(i=0; i<clientes.length; i++){
+        elementoCliente = clientes[i];
+    if(elementoCliente.cedula == cedula){
+       return elementoCliente[i]+"cliente si existe" ;
+    }
+    }
+    
+return null
+
+}
+
+function seleccionarCliente(cedula){
+  let clienteSelecionado= buscarCliente(cedula);
+  if(clienteSeleccionado != null){
+    mostrarTextoEnCaja("txtCedula",clienteSeleccionado.cedula);
+    mostrarTextoEnCaja("txtNombre",clienteSeleccionado.nombre);
+    mostrarTextoEnCaja("txtApellido".clienteSeleccionado.apellido);
+    mostrarTextoEnCaja("txtIngresos",clienteSeleccionado.ingresos);
+    mostrarTextoEnCaja("txtEgresos",clienteSeleccionado.egresos);
+  }
+
+}
+
+function limpiar(){
+    mostrarTextoEnCaja("txtCedula","");
+    mostrarTextoEnCaja("txtNombre","");
+    mostrarTextoEnCaja("txtApellido","");
+    mostrarTextoEnCaja("txtIngreso","");
+    mostrarTextoEnCaja("txtEgresos","");
 }
