@@ -55,7 +55,7 @@ function guardarCliente(){
    clientes.push(cliente) 
    pintarCliente();
    }else{
-    nuevoCliente.nombre = recupnombre;
+    nuevoCliente.nombre = recupNombre;
     nuevoCliente.apellido = recupApellido;
     nuevoCliente.ingresos = recupIngresos;
     nuevoCliente.egresos = recupEgresos;
@@ -88,7 +88,7 @@ function buscarCliente(cedula){
     for( let i=0; i<clientes.length; i++){
         elementoCliente = clientes[i];
     if(elementoCliente.cedula == cedula){
-       return elementoCliente[i];
+       return elementoCliente;
     }
     }
     
