@@ -17,6 +17,7 @@ document.getElementById("parametros").classList.remove("activa");
 function ocultarSecciones(){
   document.getElementById("parametros").classList.remove("activa");
   document.getElementById("clientes").classList.remove("activa");
+  document.getElementById("credito").classList.remove("activa");
 }
 
 function mostrarSeccion(idcom){
@@ -114,4 +115,23 @@ function limpiar(){
     mostrarTextoEnCaja("txtApellido","");
     mostrarTextoEnCaja("txtIngresos","");
     mostrarTextoEnCaja("txtEgresos","");
+}
+
+function buscarClienteCredito(){
+  let cedula = recuperaraTexto("buscarCedulaCredito");
+  let datosCedula = buscarCliente(cedula);
+  let datosClienteCredito = document.getElementById("datosClienteCredito")
+  let mostrarDatosCliente ="";
+if(datosCedula != null){
+  mostrarDatosCliente += "<h3>Datos del Cliente</h3>"
+  mostrarDatosCliente += "<p><strong>Cédula:</strong>"+datosCedula.cedula+"</p>"
+  mostrarDatosCliente += "<p><strong>Nombre:</strong>"+datosCedula.nombre+"/p>"
+  mostrarDatosCliente += "<p><strong>Apellido:</strong>"+datosCedula.apellido+"</p>"
+  mostrarDatosCliente += "<p><strong>Ingresos:</strong>"+datosCedula.ingresos+"</p>"
+  mostrarDatosCliente += "<p><strong>Egresos:</strong>"+datosCedula.egresos+"</p>"
+
+}else{
+  mostrarDatosCliente += "<h3>'cliente no fue encontrado'</h3>"
+}
+datosClienteCredito.innerHTML = mostarDatosCliente;
 }
