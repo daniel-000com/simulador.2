@@ -77,7 +77,7 @@ function pintarCliente(){
     pantalla += "<td>"+nvCliente.apellido+"</td>"
     pantalla += "<td>"+nvCliente.ingresos+"</td>"
     pantalla += "<td>"+nvCliente.egresos+"</td>"
-    pantalla += "<td><button onclick='seleccionarCliente('"+nvCliente.cedula+"')'>Actualizar</button></td>"
+    pantalla += "<td><button onclick='seleccionarCliente("+nvCliente.cedula+")'>Actualizar</button></td>"
     pantalla += "</tr>"
  }
  actualizarTabla.innerHTML = pantalla;
@@ -162,9 +162,11 @@ function calcularCredito(){
     let estadoEl;
     if (cuotaMensual <= capacidadDePago) {
         estadoEl = "✅ APROBADO";
+        resultadoCredito.className = "aprobado";
     
      } else {
         estadoEl = "❌ RECHAZADO"; 
+        resultadoCredito.className = "rechazado";
    }
    informacionCredito += "<p><strong>RESULTADO</strong></p>"
    informacionCredito += "<p><strong>"+estadoEl+"</strong></p>"
