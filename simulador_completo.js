@@ -8,6 +8,7 @@
   let montoCalculado = 0;
   let plazoCalculado = 0;
   let creditoAprobado = false;
+  let estadoBoton = document.getElementById("btnSolicitarCredito");
 
   
 //Para recuperar o mostrar información usar los métodos de la clase utilitarios, puede agregar métodos adicionales en utilitarios
@@ -17,6 +18,7 @@ function ocultarSecciones(){
   document.getElementById("parametros").classList.remove("activa");
   document.getElementById("clientes").classList.remove("activa");
   document.getElementById("credito").classList.remove("activa");
+  document.getElementById("listaCreditos").classList.remove("activa");
 }
 
 function mostrarSeccion(idcom){
@@ -142,27 +144,29 @@ function calcularCredito(){
   let ingresosFloat=recuperarFloat("txtIngresos");
   let egresosFloat=recuperarFloat("txtEgresos");
   let monto = recuperarFloat("montoCredito");
-  let plazoAnios = parseInt(document.getElementById("plazoCredito").value);
-  let tasaInteres = parseFloat(document.getElementById("tasaInteres").value);
+  plazoCalculado = parseInt(document.getElementById("plazoCredito").value);
 
     let saldoDisponible=calcularDisponible(ingresosFloat,egresosFloat);
 
     let capacidadDePago=calcularCapacidadPago(saldoDisponible);
 
-    let interes = calcularInteresSimple(monto, tasaInteres, plazoAnios);
+    let interes = calcularInteresSimple(monto, tasaInteres, plazoCalculado);
 
-    let totalPagar = calcularTotalPagar(monto, interes);
+    let totalPagar = calcularTotalPagar(monto, tasaInteres);
+    montoCalculado = totalPagar;
 
-    let cuotaMensual = calcularCuotaMensual(totalPagar, plazoAnios);
+    cuotaCalculada = calcularCuotaMensual(totalPagar, plazoCalculado);
+    creditoAprobado = aprobarCredito(capacidadDePago,cuotaCalculada);
     
     let informacionCredito = "<p><strong>Capacidad de pago: </strong>"+capacidadDePago.toFixed(2)+"</p>"
         informacionCredito += "<p><strong>Intetrs: </strong>"+interes.toFixed(2)+"</p>"
         informacionCredito +="<p><strong>Total a pagar: </strong>"+totalPagar.toFixed(2)+"</p>"
-        informacionCredito +="<p><strong>Cuota Mensual: </strong>"+cuotaMensual.toFixed(2)+"</p>"
+        informacionCredito +="<p><strong>Cuota Mensual: </strong>"+cuotaCalculada.toFixed(2)+"</p>"
     let estadoEl;
-    if (cuotaMensual <= capacidadDePago) {
+    if (cuotaCalculada <= capacidadDePago) {
         estadoEl = "✅ APROBADO";
         resultadoCredito.className = "aprobado";
+        estadoBoton.disabled = false
     
      } else {
         estadoEl = "❌ RECHAZADO"; 
@@ -172,5 +176,70 @@ function calcularCredito(){
    informacionCredito += "<p><strong>"+estadoEl+"</strong></p>"
    resultadoCredito.innerHTML = informacionCredito;
 
+}
+
+function aprobarCredito(capacidadPago,cuotaMensual){
+    if (capacidadPago>cuotaMensual){
+        return true
+    }
+    else{
+        return false
+    }
+}
+
+function solicitarCredito(){
+  let cedula = recuperaraTexto("buscarCedulaCredito");
+  if (creditoAprobado == true){
+  let clienteSeleccionado=buscarCliente(cedula)
+  let credito = {
+    cedula : clienteSeleccionado.cedula,
+    nombre : clienteSeleccionado.nombre,
+    apellido :  clienteSeleccionado.apellido,
+    monto : montoCalculado,
+    tasa : tasaInteres,
+    plazo : plazoCalculado,
+    cuota :cuotaCalculada
+    }
+    creditos.push(credito)
+    alert("✅ Crédito asignado correctamente");
+  }
+  else {
+    estadoBoton.disabled = true;
+  }
+  }
+
+  function buscarCreditos (cedula) {
+  let datosCreditoCliente = [];
+    for (let i = 0 ;i<creditos.length;i++){
+        if (cedula == creditos[i].cedula){
+        datosCreditoCliente.push(creditos[i])
+        } 
+    }
+    return datosCreditoCliente
+}
+
+function pintarCreditos (creditos){
+  let tabla = document.getElementById("tablaCreditos");
+  let elementosTabla = "";
+  for (let i = 0 ; i< creditos.length;i++){
+      let datosCreditos = creditos[i]
+      let meses = datosCreditos.plazo * 12
+      elementosTabla += "<tr><td>"+datosCreditos.cedula+"</td>"
+      elementosTabla += "<td>"+datosCreditos.nombre+"</td>"
+      elementosTabla += "<td>"+datosCreditos.apellido+"</td>"
+      elementosTabla += "<td>"+datosCreditos.monto.toFixed(2)+"</td>"
+      elementosTabla += "<td>"+datosCreditos.tasa+" %"+"</td>"
+      elementosTabla += "<td>"+meses+" meses</td>"
+      elementosTabla += "<td>"+datosCreditos.cuota.toFixed(2)+"</td>"
+      elementosTabla += "<td><button>Eliminar</button></td></tr>"
+  }
+  tabla.innerHTML = elementosTabla;
 
 }
+
+function buscarCreditosCliente(){
+  let cedula = recuperaraTexto("buscarCedulaListado")
+  let datos =buscarCreditos(cedula)
+  pintarCreditos (datos)
+}
+
